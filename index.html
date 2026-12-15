@@ -33,11 +33,12 @@ a.dark{background:#1f1f1f;color:#fff;border:2px solid #3a3a3a}
   <a class="btn dark" href="/overlay-nuevo">Ver el overlay</a>
   <div class="link">
     <span>Link del overlay para PRISM u OBS</span>
-    <code id="ov">https://marcador-voleibol-nine.vercel.app/overlay-nuevo</code>
+    <code id="ov">/overlay-nuevo</code>
     <button type="button" id="copy">Copiar link</button>
   </div>
 </main>
 <script>
+document.getElementById('ov').textContent=location.origin+'/overlay-nuevo';
 document.getElementById('copy').onclick=function(){ var b=this, t=document.getElementById('ov').textContent;
   function ok(){ b.textContent='Copiado ✓'; setTimeout(function(){ b.textContent='Copiar link'; },1800); }
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ prompt('Copia este link:',t); }); } else prompt('Copia este link:',t); };
