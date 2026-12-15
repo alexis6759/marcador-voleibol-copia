@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/control", "destination": "/control-nuevo", "permanent": false },
+    { "source": "/overlay", "destination": "/overlay-nuevo", "permanent": false }
+  ]
+}

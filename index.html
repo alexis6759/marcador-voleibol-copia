@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>Marcador · VolleyKidsPR</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#1d1606 0%,#0d0d0d 60%);color:#eee;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{width:100%;max-width:420px;text-align:center}
+img{width:120px;height:auto;filter:drop-shadow(0 6px 18px rgba(245,184,28,.25))}
+h1{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:40px;letter-spacing:.04em;margin:14px 0 4px;color:#f5c84a;text-transform:uppercase;line-height:1}
+p.sub{margin:0 0 26px;color:#a8a8a8;font-size:15px}
+a.btn{display:block;margin:12px 0;padding:16px;border-radius:12px;text-decoration:none;font-weight:800;font-size:19px}
+a.gold{background:linear-gradient(180deg,#fbe3a0 0%,#ddb04c 48%,#b4842a 52%,#d8a646 100%);color:#141414}
+a.dark{background:#1f1f1f;color:#fff;border:2px solid #3a3a3a}
+.link{margin-top:26px;padding:14px;border:1px solid #2a2a2a;border-radius:12px;background:#161616;text-align:left}
+.link span{display:block;font-size:13px;color:#a8a8a8;margin-bottom:6px}
+.link code{display:block;font-size:14px;color:#f5c84a;word-break:break-all}
+.link button{margin-top:10px;width:100%;min-height:42px;border:none;border-radius:10px;background:#2a2a2a;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <img src="/img/escudo.webp" alt="VolleyKidsPR">
+  <h1>Marcador VolleyKidsPR</h1>
+  <p class="sub">Overlay para transmitir en vivo con PRISM u OBS</p>
+  <a class="btn gold" href="/control-nuevo">Abrir el control</a>
+  <a class="btn dark" href="/overlay-nuevo">Ver el overlay</a>
+  <div class="link">
+    <span>Link del overlay para PRISM u OBS</span>
+    <code id="ov">https://marcador-voleibol-nine.vercel.app/overlay-nuevo</code>
+    <button type="button" id="copy">Copiar link</button>
+  </div>
+</main>
+<script>
+document.getElementById('copy').onclick=function(){ var b=this, t=document.getElementById('ov').textContent;
+  function ok(){ b.textContent='Copiado ✓'; setTimeout(function(){ b.textContent='Copiar link'; },1800); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){ prompt('Copia este link:',t); }); } else prompt('Copia este link:',t); };
+</script>
+</body>
+</html>

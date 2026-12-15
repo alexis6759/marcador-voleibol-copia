@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>Control del overlay · VolleyKidsPR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#0d0d0d;color:#eee;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;-webkit-tap-highlight-color:transparent}
+h1,h2,.bc{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#141414;border-bottom:2px solid #7a5a18}
+header img{height:34px}
+header h1{margin:0;font-size:22px;letter-spacing:.04em;color:#f5c84a;flex:1}
+#sync{font-size:13px;color:#8f8f8f}
+#sync.err{color:#ff8a7a}
+main{max-width:1280px;margin:0 auto;padding:14px;display:grid;gap:14px}
+@media(min-width:980px){main{grid-template-columns:1.25fr 1fr;align-items:start}#colL{position:sticky;top:70px}}
+section{background:#161616;border:1px solid #2a2a2a;border-radius:14px;padding:14px}
+h2{margin:0 0 10px;font-size:20px;letter-spacing:.06em;color:#f5c84a;text-transform:uppercase}
+label,.lbl{display:block;font-size:13px;color:#a8a8a8;margin:0 0 5px}
+.field,select,input[type=text],input[type=password]{width:100%;height:46px;padding:0 12px;background:#1f1f1f;color:#fff;border:2px solid #3a3a3a;border-radius:10px;font-size:17px}
+select:focus,input:focus{outline:none;border-color:#c99a2e}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.stack{display:grid;gap:12px}
+button{font:inherit;cursor:pointer;border:none;border-radius:10px;min-height:46px;padding:0 14px;background:#2a2a2a;color:#fff;font-weight:600}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:3px solid #f5c84a;outline-offset:2px}
+.gbtn{background:linear-gradient(180deg,#fbe3a0 0%,#ddb04c 48%,#b4842a 52%,#d8a646 100%);color:#141414;font-weight:800}
+.sel{background:#f5b81c;color:#141414}
+.preview{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(#22374f 0 42%,#9c6238 42% 100%)}
+.preview iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{background:#1c1c1c;border:2px solid #2d2d2d;border-radius:12px;padding:10px;display:grid;gap:8px;text-align:center}
+.team.srv{border-color:#f5b81c;box-shadow:0 0 0 1px #f5b81c inset}
+.tname{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;font-style:italic;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:800;line-height:1;color:#f5c84a}
+.plus{min-height:76px;font-size:30px}
+.mini{display:flex;gap:6px;align-items:center;justify-content:center}
+.mini button{min-height:42px;min-width:46px;padding:0 8px}
+.mini b{font-family:'Barlow Condensed',sans-serif;font-size:28px;min-width:30px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px}
+.switch input{width:52px;height:30px;accent-color:#f5b81c}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{position:relative;width:92px;height:62px;border-radius:8px;border:2px solid #3a3a3a;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px;min-height:0}
+.thumb img{max-width:100%;max-height:100%}
+.thumb.on{border-color:#f5b81c;box-shadow:0 0 0 2px #f5b81c}
+.thumb.txt{background:#1f1f1f;color:#ccc;font-size:13px}
+.arrows{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center}
+.arrows button{min-height:50px;padding:0;font-size:22px}
+.hint{font-size:13px;color:#8f8f8f;margin:6px 0 0}
+#login{max-width:420px;margin:60px auto;padding:20px}
+.err{color:#ff8a7a}
+.logoup{display:flex;align-items:center;gap:8px}
+.logoup .thumb{width:62px;flex:0 0 62px}
+input[type=range]{width:100%;accent-color:#f5b81c;height:34px}
+.tos{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.tos i{display:block;width:14px;height:5px;background:#f5b81c}
+.tos i.used{background:#555}
+.rost{display:grid;gap:6px}
+.rrow{display:flex;gap:6px;align-items:center}
+.rrow input.num{flex:0 0 64px;text-align:center}
+.rrow button{flex:0 0 46px;padding:0}
+.rhead{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;color:#fff;letter-spacing:.04em;margin:4px 0 2px}
+.rhead small{color:#a8a8a8;font-weight:600;font-family:system-ui,sans-serif;font-size:13px;letter-spacing:0}
+.court{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#9c6238;padding:8px;border-radius:10px;border-top:6px solid #eee;position:relative}
+.cell{position:relative;background:#1c1c1c;border:2px solid #3a3a3a;border-radius:8px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;line-height:1.1}
+.cell .pn{position:absolute;top:3px;left:6px;font-size:11px;color:#a8a8a8;font-weight:700}
+.cell b{font-family:'Barlow Condensed',sans-serif;font-size:24px;color:#f5c84a}
+.cell span{font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cell.empty b{color:#666}
+.cell.srv{border-color:#f5b81c;box-shadow:0 0 0 2px #f5b81c}
+.cell select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.net{grid-column:1/-1;text-align:center;font-size:11px;letter-spacing:.2em;color:#fff;margin:-4px 0 -2px}
+main section>h2.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;user-select:none;-webkit-user-select:none;min-height:32px}
+main section>h2.tg .chev{flex:0 0 auto;width:32px;height:32px;border-radius:8px;background:#242424;color:#f5c84a;display:flex;align-items:center;justify-content:center;font-size:16px;transition:transform .25s ease}
+main section.closed>h2.tg .chev{transform:rotate(-90deg)}
+main section.closed>h2.tg{margin-bottom:0}
+main section.closed>*:not(h2){display:none!important}
+.tabs{display:none}
+@media(max-width:979px){
+  .tabs{display:flex;gap:6px;position:sticky;top:57px;z-index:4;background:#0d0d0d;padding:8px 14px 6px;margin:0 -14px}
+  .tabs button{flex:1}
+  body[data-tab=juego] .t-marcador, body[data-tab=marcador] .t-juego{display:none}
+}
+</style>
+</head>
+<body data-tab="marcador">
+<header><img src="/img/escudo.webp" alt=""><h1>CONTROL DEL OVERLAY</h1><span id="sync" aria-live="polite"></span></header>
+
+<div id="login" hidden>
+  <section class="stack">
+    <h2 id="loginTitle">Entrar</h2>
+    <p id="loginHelp" style="margin:0;color:#bbb">Escribe el mismo PIN que usas en tu marcador.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" aria-label="PIN">
+    <button class="gbtn" id="btnLogin">Entrar</button>
+    <p id="loginErr" class="err" role="alert"></p>
+  </section>
+</div>
+
+<main id="app" hidden>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="marcador" class="sel">Marcador</button>
+    <button role="tab" data-t="juego">Juego y overlay</button>
+  </div>
+
+  <div id="colL" class="stack">
+    <section class="t-marcador">
+      <h2>Así se ve</h2>
+      <div class="preview"><iframe id="prev" title="Vista del overlay" src="/overlay-nuevo"></iframe><div id="prevOff" hidden style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#ddd;background:#161616;font-size:15px">Vista apagada para gastar menos.<br>El overlay de PRISM u OBS sigue funcionando igual.</div></div>
+      <button id="btnPrev" style="margin-top:8px;width:100%">Apagar la vista (gasta menos)</button>
+      <p class="hint">Esto es lo mismo que sale en PRISM u OBS (tarda menos de un segundo).</p>
+    </section>
+
+    <section class="t-marcador stack">
+      <div class="teams">
+        <div class="team" id="cardA">
+          <div class="tname" id="tA">LOCAL</div>
+          <div class="big" id="pA">0</div>
+          <button class="gbtn plus" data-act="pt" data-t="a" aria-label="Sumar punto local">+1</button>
+          <button data-act="ptm" data-t="a">−1 punto</button>
+          <div class="mini"><button data-act="setm" data-t="a" aria-label="Restar set local">−</button><span>Sets <b id="sA">0</b></span><button data-act="setp" data-t="a" aria-label="Sumar set local">+</button></div>
+          <button data-act="win" data-t="a">Ganó el set</button>
+        </div>
+        <div class="team" id="cardB">
+          <div class="tname" id="tB">VISITANTE</div>
+          <div class="big" id="pB">0</div>
+          <button class="gbtn plus" data-act="pt" data-t="b" aria-label="Sumar punto visitante">+1</button>
+          <button data-act="ptm" data-t="b">−1 punto</button>
+          <div class="mini"><button data-act="setm" data-t="b" aria-label="Restar set visitante">−</button><span>Sets <b id="sB">0</b></span><button data-act="setp" data-t="b" aria-label="Sumar set visitante">+</button></div>
+          <button data-act="win" data-t="b">Ganó el set</button>
+        </div>
+      </div>
+      <div class="row" style="align-items:center">
+        <span class="lbl" style="margin:0">Set que se juega</span>
+        <div class="mini"><button data-act="nsetm" aria-label="Set anterior">−</button><b id="nSet">1</b><button data-act="nsetp" aria-label="Set siguiente">+</button></div>
+      </div>
+      <div>
+        <span class="lbl">¿Quién saca?</span>
+        <div class="row"><button id="srvA" data-act="srv" data-t="a">Local</button><button id="srvB" data-act="srv" data-t="b">Visitante</button></div>
+      </div>
+      <div class="row">
+        <button id="btnBig" class="gbtn" data-act="big">Mostrar logo grande</button>
+        <button id="btnVis" data-act="vis">Ocultar overlay</button>
+      </div>
+      <div class="row"><button id="btnSolo" data-act="solo">Solo logo grande (quitar marcador)</button></div>
+      <div class="row"><button data-act="undo">Deshacer</button><button data-act="reset">Nuevo partido</button></div>
+    </section>
+
+    <section class="t-marcador stack">
+      <h2>Rotación</h2>
+      <div class="row"><button id="rotTA" data-act="rotT" data-t="a">Local</button><button id="rotTB" data-act="rotT" data-t="b">Visitante</button></div>
+      <div class="court" id="court"></div>
+      <p class="hint" style="margin:0">Toca una posición para escoger la jugadora. La de la posición 1 es la que saca. Rota sola cuando el equipo recupera el saque.</p>
+      <div class="row"><button data-act="rot" data-t="1">↻ Rotar</button><button data-act="rot" data-t="-1">↺ Rotar atrás</button></div>
+      <div class="stack" style="gap:8px">
+        <span class="lbl" style="margin:0">Sustitución</span>
+        <div class="row"><div><label for="subOut">Sale</label><select id="subOut"></select></div><div><label for="subIn">Entra</label><select id="subIn"></select></div></div>
+        <div class="row" id="sub2" hidden><div><label for="subOut2">Sale (2)</label><select id="subOut2"></select></div><div><label for="subIn2">Entra (2)</label><select id="subIn2"></select></div></div>
+        <div class="row"><button id="btnDoble" data-act="subDoble">+ Doble cambio</button><button class="gbtn" data-act="subDo" id="btnSubDo">Hacer cambio</button></div>
+      </div>
+    </section>
+
+    <section class="t-marcador stack">
+      <h2>Durante el juego</h2>
+      <div>
+        <span class="lbl">Tiempo pedido (sale el aviso 30 segundos)</span>
+        <div class="row"><button id="toBtnA" data-act="to" data-t="a">Tiempo local</button><button id="toBtnB" data-act="to" data-t="b">Tiempo visitante</button></div>
+        <div class="row" style="margin-top:8px"><button data-act="toUndo" data-t="a">Devolver tiempo local</button><button data-act="toUndo" data-t="b">Devolver tiempo visitante</button></div>
+      </div>
+      <div class="stack" style="gap:8px">
+        <span class="lbl" style="margin:0">Jugadora (sale 7 segundos)</span>
+        <div class="row"><button id="plyTA" data-act="plyT" data-t="a">Local</button><button id="plyTB" data-act="plyT" data-t="b">Visitante</button></div>
+        <select id="plySel" aria-label="Escoger jugadora"></select>
+        <div class="row" id="plyMan" hidden><input id="plyNum" type="text" inputmode="numeric" maxlength="3" placeholder="#" aria-label="Número" style="flex:0 0 70px"><input id="plyName" type="text" placeholder="Nombre de la jugadora" aria-label="Nombre de la jugadora"></div>
+        <button class="gbtn" data-act="plyShow">Mostrar jugadora</button>
+      </div>
+      <div>
+        <span class="lbl">Pantallas</span>
+        <div class="row"><button id="btnPre" data-act="screen" data-t="pre">Empezamos pronto</button><button id="btnFin" data-act="screen" data-t="fin">Pantalla FINAL</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="t-juego stack">
+      <h2>Juego</h2>
+      <div>
+        <label for="torneo">Torneo</label>
+        <select id="torneo"></select>
+        <input id="torneoOtro" type="text" placeholder="Escribe el torneo" style="margin-top:8px" hidden aria-label="Otro torneo">
+      </div>
+      <div class="row">
+        <div style="flex:1.4"><label for="cat">Categoría</label><select id="cat"></select></div>
+        <div><label for="rama">Rama</label><select id="rama"><option>Femenino</option><option>Masculino</option></select></div>
+      </div>
+      <input id="catOtro" type="text" placeholder="Escribe la categoría" hidden aria-label="Otra categoría">
+      <div class="row">
+        <div><label for="bestOf">Partido a</label><select id="bestOf"><option value="3">3 sets</option><option value="5">5 sets</option></select></div>
+        <div style="flex:1.4"><label for="hora">Hora (para "Empezamos pronto")</label><input id="hora" type="text" placeholder="Ej. Comienza 1:00 PM"></div>
+      </div>
+    </section>
+
+    <section class="t-juego stack">
+      <h2>Equipos</h2>
+      <div class="stack">
+        <div class="row">
+          <div style="flex:1.5"><label for="eA">Equipo local</label><div style="display:flex;gap:6px"><select id="eA" style="flex:1;min-width:0"></select><select id="xA" aria-label="Número de equipo local" style="flex:0 0 64px;padding:0 6px"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><input id="nA" type="text" placeholder="Escribe el equipo" style="margin-top:8px" hidden aria-label="Otro equipo local"></div>
+          <div><label for="cA">Nombre corto</label><input id="cA" type="text" maxlength="12"></div>
+        </div>
+        <div class="logoup"><div class="thumb" id="lgA"></div><label class="lbl" style="margin:0;flex:1">Logo del local<br><small style="color:#8f8f8f">Se guarda con el club</small></label><input type="file" accept="image/*" id="fA" hidden><button data-act="upTeam" data-t="a">Subir</button><button data-act="rmTeam" data-t="a">Quitar</button></div>
+      </div>
+      <div class="stack">
+        <div class="row">
+          <div style="flex:1.5"><label for="eB">Equipo visitante</label><div style="display:flex;gap:6px"><select id="eB" style="flex:1;min-width:0"></select><select id="xB" aria-label="Número de equipo visitante" style="flex:0 0 64px;padding:0 6px"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><input id="nB" type="text" placeholder="Escribe el equipo" style="margin-top:8px" hidden aria-label="Otro equipo visitante"></div>
+          <div><label for="cB">Nombre corto</label><input id="cB" type="text" maxlength="12"></div>
+        </div>
+        <div class="logoup"><div class="thumb" id="lgB"></div><label class="lbl" style="margin:0;flex:1">Logo del visitante<br><small style="color:#8f8f8f">Se guarda con el club</small></label><input type="file" accept="image/*" id="fB" hidden><button data-act="upTeam" data-t="b">Subir</button><button data-act="rmTeam" data-t="b">Quitar</button></div>
+      </div>
+    </section>
+
+    <section class="t-juego stack">
+      <h2>Jugadoras</h2>
+      <p class="hint" style="margin:0">Se guardan por equipo y categoría. Si escoges ese equipo y esa categoría otra vez, salen solas. Puedes cambiarlas cuando quieras.</p>
+      <div><div class="rhead" id="rhA"></div><div class="rost" id="rostA"></div><button data-act="rAdd" data-t="a" style="margin-top:6px;width:100%">+ Añadir jugadora (local)</button><div class="row" style="margin-top:6px;align-items:center"><span class="hint" style="margin:0;flex:1">Estas jugadoras son del equipo número:</span><select id="mvA" aria-label="Número del equipo" style="flex:0 0 70px"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><button data-act="rMov" data-t="a" style="flex:0 0 auto">Cambiar</button></div></div>
+      <div><div class="rhead" id="rhB"></div><div class="rost" id="rostB"></div><button data-act="rAdd" data-t="b" style="margin-top:6px;width:100%">+ Añadir jugadora (visitante)</button><div class="row" style="margin-top:6px;align-items:center"><span class="hint" style="margin:0;flex:1">Estas jugadoras son del equipo número:</span><select id="mvB" aria-label="Número del equipo" style="flex:0 0 70px"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><button data-act="rMov" data-t="b" style="flex:0 0 auto">Cambiar</button></div></div>
+    </section>
+
+    <section class="t-juego stack">
+      <h2>Logos</h2>
+      <div><span class="lbl">Logo del centro (entre los puntos)</span><div class="thumbs" id="centerPick"></div></div>
+      <div><span class="lbl">Logo grande (encima de la barra)</span><div class="thumbs" id="bigPick"></div></div>
+      <label class="switch"><span>Rotar entre todos los logos</span><input type="checkbox" id="rotar"></label>
+      <label class="switch"><span>Logo grande automático entre sets</span><input type="checkbox" id="bigAuto"></label>
+      <div class="row"><input type="file" accept="image/*" id="fS" hidden><button data-act="upSp">+ Subir otro logo</button><button data-act="rmSp">Borrar logo escogido</button></div>
+      <p class="hint">Los logos que subas sirven para el centro y para el logo grande (auspiciadores, torneo, etc.). Hasta 8.</p>
+    </section>
+
+    <section class="t-juego stack">
+      <h2>Tamaño y lugar</h2>
+      <div><label for="size">Tamaño: <span id="sizeV">100</span>%</label><input type="range" id="size" min="50" max="150" step="5"></div>
+      <div>
+        <span class="lbl">Mover</span>
+        <div class="arrows">
+          <span></span><button data-act="mv" data-x="0" data-y="-20" aria-label="Subir">↑</button><span></span>
+          <button data-act="mv" data-x="-20" data-y="0" aria-label="Izquierda">←</button><button data-act="mvReset" aria-label="Volver al centro abajo" style="font-size:14px">Centro</button><button data-act="mv" data-x="20" data-y="0" aria-label="Derecha">→</button>
+          <span></span><button data-act="mv" data-x="0" data-y="20" aria-label="Bajar">↓</button><span></span>
+        </div>
+      </div>
+    </section>
+    <section class="t-juego stack">
+      <h2>Cambiar PIN</h2>
+      <div class="row">
+        <div><label for="pinOld">PIN actual</label><input id="pinOld" type="password" inputmode="numeric" autocomplete="current-password"></div>
+        <div><label for="pinNew">PIN nuevo</label><input id="pinNew" type="password" inputmode="numeric" autocomplete="new-password"></div>
+      </div>
+      <button id="btnPin">Cambiar PIN</button>
+      <p id="pinMsg" class="hint" role="status"></p>
+    </section>
+  </div>
+</main>
+
+<script src="/js/listas.js"></script>
+<script src="/js/control.js"></script>
+</body>
+</html>
