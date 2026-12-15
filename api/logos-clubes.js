@@ -1,11 +1,12 @@
 import { dbGet, dbSet, checkPin, readBody, send } from './_db.js';
+import { LOGOS_DEF } from './_logos-def.js';
 
 const okImg = (s) => typeof s === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
 
 export default async function handler(req, res) {
   try {
     const raw = await dbGet('logos_clubes');
-    const logos = raw ? JSON.parse(raw) : {};
+    const logos = raw ? JSON.parse(raw) : { ...LOGOS_DEF };
     if (req.method === 'GET') return send(res, 200, { ok: true, logos });
     if (req.method !== 'POST') return send(res, 405, { ok: false });
     const body = await readBody(req);
